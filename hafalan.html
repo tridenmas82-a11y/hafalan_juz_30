@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pencatat Tes Hafalan Al-Quran Juz 30</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f766e 0%, #059669 25%, #10b981 50%, #34d399 75%, #6ee7b7 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.5s ease-out;
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.6); }
+        }
+        
+        .islamic-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+            background-size: 40px 40px;
+        }
+        
+        .score-circle {
+            background: conic-gradient(from 0deg, #10b981 0deg, #10b981 var(--percentage), #e5e7eb var(--percentage), #e5e7eb 360deg);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen font-sans overflow-x-hidden">
+    <!-- Decorative Elements -->
+    <div class="fixed top-10 left-10 text-6xl opacity-20 floating">🕌</div>
+    <div class="fixed top-20 right-20 text-4xl opacity-20 floating" style="animation-delay: 1s;">⭐</div>
+    <div class="fixed bottom-20 left-20 text-5xl opacity-20 floating" style="animation-delay: 2s;">🌙</div>
+    
+    <div class="container mx-auto px-4 py-8 relative z-10">
+        <!-- Header dengan Animasi -->
+        <div class="text-center mb-12 fade-in-up">
+            <div class="inline-block mb-6">
+                <div class="mb-4 floating">
+                    <img src="https://iili.io/KXameOG.png" alt="Logo MIS Assyairiyah Attahiriyah" 
+                         class="w-32 h-32 mx-auto object-contain drop-shadow-2xl"
+                         onerror="this.src=''; this.alt='Logo gagal dimuat'; this.style.display='none';">
+                </div>
+                <div class="text-2xl font-bold text-white mb-4 drop-shadow-lg">
+                   MIS ASSYAIRIYAH ATTAHIRIYAH
+					<br>Islamic Elementary School
+                </div>
+                <h1 class="text-5xl font-bold text-white mb-4 drop-shadow-lg">
+                    Aplikasi Pencatat Tes Hafalan
+                </h1>
+                <div class="bg-white bg-opacity-20 rounded-full px-8 py-3 inline-block">
+                    <p class="text-white text-xl font-semibold">Al-Quran Juz 30</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Menu Utama -->
+        <div id="mainMenu" class="slide-in-right">
+            <div class="glass-effect rounded-3xl shadow-2xl p-10 max-w-4xl mx-auto islamic-pattern">
+                <div class="text-center mb-8">
+                    <div class="text-6xl mb-4">🎓</div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Pilih Jenis Pengguna</h2>
+                    <p class="text-gray-600">Silakan pilih sebagai Guru atau Siswa untuk melanjutkan</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card-hover">
+                        <button onclick="showLoginForm('guru')" 
+                                class="w-full bg-gradient-to-br from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-12 px-8 rounded-2xl transition-all duration-300 shadow-xl group">
+                            <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">👨‍🏫</div>
+                            <div class="text-2xl mb-2">Guru</div>
+                            <div class="text-sm opacity-80">Akses penuh untuk pencatatan hafalan</div>
+                        </button>
+                    </div>
+                    <div class="card-hover">
+                        <button onclick="showLoginForm('siswa')" 
+                                class="w-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-12 px-8 rounded-2xl transition-all duration-300 shadow-xl group">
+                            <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">👨‍🎓</div>
+                            <div class="text-2xl mb-2">Siswa</div>
+                            <div class="text-sm opacity-80">Lihat riwayat hafalan pribadi</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Login -->
+        <div id="loginPage" class="hidden slide-in-left">
+            <div class="glass-effect rounded-3xl shadow-2xl p-10 max-w-md mx-auto">
+                <div class="text-center mb-8">
+                    <div id="loginIcon" class="text-6xl mb-4">👨‍🏫</div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Login <span id="userType">Guru</span></h2>
+                    <p class="text-gray-600" id="loginDescription">Masukkan kredensial untuk melanjutkan</p>
+                </div>
+                
+                <form id="loginForm" class="space-y-6">
+                    <div class="space-y-2" id="usernameField">
+                        <label class="flex items-center text-lg font-semibold text-gray-700 mb-3">
+                            👤 <span class="ml-2">Username</span>
+                        </label>
+                        <input type="text" id="username" required 
+                               class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-400 transition-all duration-300 text-lg"
+                               placeholder="Masukkan username">
+                    </div>
+                    
+                    <div class="space-y-2" id="nisnField" style="display: none;">
+                        <label class="flex items-center text-lg font-semibold text-gray-700 mb-3">
+                            🆔 <span class="ml-2">NISN</span>
+                        </label>
+                        <input type="text" id="nisn" 
+                               class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-400 transition-all duration-300 text-lg"
+                               placeholder="Masukkan NISN Anda">
+                    </div>
+                    
+                    <div class="space-y-2" id="passwordField">
+                        <label class="flex items-center text-lg font-semibold text-gray-700 mb-3">
+                            🔒 <span class="ml-2">Password</span>
+                        </label>
+                        <input type="password" id="password" required 
+                               class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-400 transition-all duration-300 text-lg"
+                               placeholder="Masukkan password">
+                    </div>
+
+                    <button type="submit" id="loginButton" class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl text-lg">
+                        🔐 Login sebagai Guru
+                    </button>
+                </form>
+                
+                <div class="text-center mt-6">
+                    <button onclick="goToMainMenu()" class="text-gray-500 hover:text-gray-700 transition-colors duration-300">
+                        ← Kembali ke Menu Utama
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Pemilihan Kelas -->
+        <div id="classSelection" class="hidden slide-in-right">
+            <div class="glass-effect rounded-3xl shadow-2xl p-10 max-w-4xl mx-auto islamic-pattern">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <div class="text-6xl mb-4">🕌</div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Pilih Kelas</h2>
+                        <p class="text-gray-600">Silakan pilih kelas untuk memulai pencatatan hafalan</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm text-gray-500 mb-2">Login sebagai:</div>
+                        <div class="font-semibold text-emerald-600" id="currentUser">Guru</div>
+                        <button onclick="logout()" class="text-red-500 hover:text-red-700 text-sm mt-2 transition-colors duration-300">
+                            🚪 Logout
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="classList">
+                    <!-- Kelas akan dimuat dari data -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Dashboard Siswa -->
+        <div id="studentDashboard" class="hidden fade-in-up">
+            <div class="glass-effect rounded-3xl shadow-2xl p-10 max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <div class="text-5xl mb-2">📊</div>
+                        <h2 class="text-3xl font-bold text-gray-800">Dashboard Siswa</h2>
+                        <p class="text-gray-600">Lihat perkembangan hafalan Anda</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-sm text-gray-500 mb-2">Login sebagai:</div>
+                        <div class="font-semibold text-emerald-600" id="currentStudentName">Siswa</div>
+                        <button onclick="logout()" class="text-red-500 hover:text-red-700 text-sm mt-2 transition-colors duration-300">
+                            🚪 Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Info Siswa Dashboard -->
+                <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-8 mb-8 border-l-8 border-emerald-400" id="studentDashboardInfo">
+                    <!-- Info siswa akan dimuat -->
+                </div>
+
+                <!-- Statistik Hafalan -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                        <div class="text-4xl mb-3">📈</div>
+                        <div class="text-2xl font-bold text-gray-800" id="totalTests">0</div>
+                        <div class="text-gray-600">Total Tes</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                        <div class="text-4xl mb-3">⭐</div>
+                        <div class="text-2xl font-bold text-emerald-600" id="averageScore">0</div>
+                        <div class="text-gray-600">Rata-rata Nilai</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                        <div class="text-4xl mb-3">🎯</div>
+                        <div class="text-2xl font-bold text-blue-600" id="completedSurahs">0</div>
+                        <div class="text-gray-600">Surat Selesai</div>
+                    </div>
+                </div>
+
+                <!-- Riwayat Tes Siswa -->
+                <div class="bg-white rounded-2xl shadow-inner p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 text-center">📋 Riwayat Tes Hafalan Anda</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b-2 border-gray-200">
+                                    <th class="text-left py-4 px-4 font-bold text-gray-700">📅 Tanggal</th>
+                                    <th class="text-left py-4 px-4 font-bold text-gray-700">📜 Surat</th>
+                                    <th class="text-left py-4 px-4 font-bold text-gray-700">⚡ Kelancaran</th>
+                                    <th class="text-left py-4 px-4 font-bold text-gray-700">🎵 Tajwid</th>
+                                    <th class="text-left py-4 px-4 font-bold text-gray-700">🗣️ Makhrojul</th>
+                                    <th class="text-left py-4 px-4 font-bold text-gray-700">✅ Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentHistoryTable">
+                                <tr>
+                                    <td colspan="6" class="text-center py-12 text-gray-500">
+                                        <div class="text-6xl mb-4">📋</div>
+                                        <div class="text-lg">Belum ada riwayat tes</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Pemilihan Siswa -->
+        <div id="studentSelection" class="hidden slide-in-left">
+            <div class="glass-effect rounded-3xl shadow-2xl p-10 max-w-5xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <div class="text-5xl mb-2">👥</div>
+                        <h2 class="text-3xl font-bold text-gray-800">Pilih Siswa</h2>
+                        <p class="text-gray-600">Kelas <span id="selectedClassName" class="font-semibold text-emerald-600"></span></p>
+                    </div>
+                    <button onclick="goToClassSelection()" class="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white px-6 py-3 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        ← Kembali
+                    </button>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="relative">
+                        <input type="text" id="searchStudent" placeholder="🔍 Cari nama siswa..." 
+                               class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-400 transition-all duration-300 text-lg">
+                    </div>
+                </div>
+                
+                <div class="grid gap-4 max-h-96 overflow-y-auto pr-2" id="studentList">
+                    <!-- Siswa akan dimuat dari data -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Pencatatan Hafalan -->
+        <div id="recordingPage" class="hidden fade-in-up">
+            <div class="glass-effect rounded-3xl shadow-2xl p-10 max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <div class="text-5xl mb-2">📝</div>
+                        <h2 class="text-3xl font-bold text-gray-800">Pencatatan Tes Hafalan</h2>
+                        <p class="text-gray-600">Catat hasil tes hafalan Al-Quran dengan detail</p>
+                    </div>
+                    <button onclick="goToStudentSelection()" class="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white px-6 py-3 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        ← Kembali
+                    </button>
+                </div>
+
+                <!-- Identitas Siswa dengan Design Menarik -->
+                <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-8 mb-8 border-l-8 border-emerald-400" id="studentInfo">
+                    <!-- Info siswa akan dimuat -->
+                </div>
+
+                <!-- Form Pencatatan dengan Design Modern -->
+                <form id="recordForm" class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label class="flex items-center text-lg font-semibold text-gray-700 mb-3">
+                                📅 <span class="ml-2">Tanggal</span>
+                            </label>
+                            <input type="date" id="testDate" required 
+                                   class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-400 transition-all duration-300 text-lg">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-center text-lg font-semibold text-gray-700 mb-3">
+                                📜 <span class="ml-2">Surat</span>
+                            </label>
+                            <select id="surat" required 
+                                    class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-400 transition-all duration-300 text-lg">
+                                <option value="">Pilih Surat</option>
+                                <option value="An-Nas">An-Nas</option>
+                                <option value="Al-Falaq">Al-Falaq</option>
+                                <option value="Al-Ikhlas">Al-Ikhlas</option>
+                                <option value="Al-Masad">Al-Masad</option>
+                                <option value="An-Nasr">An-Nasr</option>
+                                <option value="Al-Kafirun">Al-Kafirun</option>
+                                <option value="Al-Kautsar">Al-Kautsar</option>
+                                <option value="Al-Ma'un">Al-Ma'un</option>
+                                <option value="Quraisy">Quraisy</option>
+                                <option value="Al-Fil">Al-Fil</option>
+                                <option value="Al-Humazah">Al-Humazah</option>
+                                <option value="Al-'Asr">Al-'Asr</option>
+                                <option value="At-Takasur">At-Takasur</option>
+                                <option value="Al-Qari'ah">Al-Qari'ah</option>
+                                <option value="Al-'Adiyat">Al-'Adiyat</option>
+                                <option value="Az-Zalzalah">Az-Zalzalah</option>
+                                <option value="Al-Bayyinah">Al-Bayyinah</option>
+                                <option value="Al-Qadr">Al-Qadr</option>
+                                <option value="Al-'Alaq">Al-'Alaq</option>
+                                <option value="At-Tin">At-Tin</option>
+                                <option value="Asy-Syarh">Asy-Syarh</option>
+                                <option value="Ad-Duha">Ad-Duha</option>
+                                <option value="Al-Lail">Al-Lail</option>
+                                <option value="Asy-Syams">Asy-Syams</option>
+                                <option value="Al-Balad">Al-Balad</option>
+                                <option value="Al-Fajr">Al-Fajr</option>
+                                <option value="Al-Gasyiyah">Al-Gasyiyah</option>
+                                <option value="Al-A'la">Al-A'la</option>
+                                <option value="At-Tariq">At-Tariq</option>
+                                <option value="Al-Buruj">Al-Buruj</option>
+                                <option value="Al-Insyiqaq">Al-Insyiqaq</option>
+                                <option value="Al-Mutaffifin">Al-Mutaffifin</option>
+                                <option value="Al-Infitar">Al-Infitar</option>
+                                <option value="At-Takwir">At-Takwir</option>
+                                <option value="'Abasa">'Abasa</option>
+                                <option value="An-Nazi'at">An-Nazi'at</option>
+                                <option value="An-Naba'">An-Naba'</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Penilaian dengan Visual Menarik -->
+                    <div class="bg-white rounded-2xl p-6 shadow-inner">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 text-center">🎯 Penilaian Hafalan</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <label class="flex items-center justify-center text-lg font-semibold text-gray-700 mb-4">
+                                    ⚡ <span class="ml-2">Kelancaran</span>
+                                </label>
+                                <input type="number" id="kelancaran" min="1" max="100" required 
+                                       class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-200 focus:border-blue-400 transition-all duration-300 text-lg text-center font-bold">
+                                <div class="text-sm text-gray-500 mt-2">1-100</div>
+                            </div>
+                            <div class="text-center">
+                                <label class="flex items-center justify-center text-lg font-semibold text-gray-700 mb-4">
+                                    🎵 <span class="ml-2">Tajwid</span>
+                                </label>
+                                <input type="number" id="tajwid" min="1" max="100" required 
+                                       class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-purple-200 focus:border-purple-400 transition-all duration-300 text-lg text-center font-bold">
+                                <div class="text-sm text-gray-500 mt-2">1-100</div>
+                            </div>
+                            <div class="text-center">
+                                <label class="flex items-center justify-center text-lg font-semibold text-gray-700 mb-4">
+                                    🗣️ <span class="ml-2">Makhrojul Huruf</span>
+                                </label>
+                                <input type="number" id="makhrojul" min="1" max="100" required 
+                                       class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-orange-200 focus:border-orange-400 transition-all duration-300 text-lg text-center font-bold">
+                                <div class="text-sm text-gray-500 mt-2">1-100</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label class="flex items-center text-lg font-semibold text-gray-700 mb-3">
+                                ✅ <span class="ml-2">Keterangan</span>
+                            </label>
+                            <select id="keterangan" required 
+                                    class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-400 transition-all duration-300 text-lg">
+                                <option value="">Pilih Keterangan</option>
+                                <option value="Perbaiki">🔄 Perbaiki</option>
+                                <option value="Lanjut">✅ Lanjut</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-center text-lg font-semibold text-gray-700 mb-3">
+                                📝 <span class="ml-2">Catatan</span>
+                            </label>
+                            <textarea id="catatan" rows="4" 
+                                      class="w-full px-6 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-200 focus:border-emerald-400 transition-all duration-300 text-lg resize-none"
+                                      placeholder="Catatan tambahan untuk siswa..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-6 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl pulse-glow text-xl">
+                            💾 Simpan Hasil Tes Hafalan
+                        </button>
+                        
+                        <div class="flex gap-4">
+                            <button type="button" onclick="testConnection()" class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 text-sm">
+                                🔧 Test Koneksi Server
+                            </button>
+                            <button type="button" onclick="showDebugInfo()" class="flex-1 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 text-sm">
+                                🐛 Debug Info
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Riwayat Tes dengan Design Menarik -->
+                <div class="mt-12">
+                    <div class="text-center mb-8">
+                        <div class="text-5xl mb-4">📊</div>
+                        <h3 class="text-2xl font-bold text-gray-800">Riwayat Tes Hafalan</h3>
+                        <p class="text-gray-600">Lihat perkembangan hafalan siswa</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-inner p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b-2 border-gray-200">
+                                        <th class="text-left py-4 px-4 font-bold text-gray-700">📅 Tanggal</th>
+                                        <th class="text-left py-4 px-4 font-bold text-gray-700">📜 Surat</th>
+                                        <th class="text-left py-4 px-4 font-bold text-gray-700">⚡ Kelancaran</th>
+                                        <th class="text-left py-4 px-4 font-bold text-gray-700">🎵 Tajwid</th>
+                                        <th class="text-left py-4 px-4 font-bold text-gray-700">🗣️ Makhrojul</th>
+                                        <th class="text-left py-4 px-4 font-bold text-gray-700">✅ Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTable">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-12 text-gray-500">
+                                            <div class="text-6xl mb-4">📋</div>
+                                            <div class="text-lg">Belum ada riwayat tes</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading dengan Animasi Menarik -->
+        <div id="loading" class="hidden text-center py-16">
+            <div class="inline-block">
+                <div class="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-white text-xl font-semibold">Memuat data siswa...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let studentsData = [];
+        let selectedClass = '';
+        let selectedStudent = null;
+        let testHistory = [];
+        let currentUserType = '';
+        let currentUserData = null;
+
+        // URL Google Apps Script
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyPqyTvf_1zbvt_XvgRZsbhGcTOnI1D5dA2Bj68G1X6wLsuzlwe1Fm6ccHROOhIhEULoQ/exec';
+
+        // Kredensial guru (disembunyikan dari user)
+        const GURU_CREDENTIALS = {
+            username: 'admin',
+            password: 'adm1n1978'
+        };
+
+        // Set tanggal hari ini saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('testDate');
+            if (dateInput) {
+                dateInput.valueAsDate = new Date();
+            }
+        });
+
+        // Fungsi untuk menampilkan form login
+        function showLoginForm(userType) {
+            currentUserType = userType;
+            
+            const loginIcon = document.getElementById('loginIcon');
+            const userTypeSpan = document.getElementById('userType');
+            const loginDescription = document.getElementById('loginDescription');
+            const usernameField = document.getElementById('usernameField');
+            const nisnField = document.getElementById('nisnField');
+            const passwordField = document.getElementById('passwordField');
+            const loginButton = document.getElementById('loginButton');
+            
+            if (userType === 'guru') {
+                loginIcon.textContent = '👨‍🏫';
+                userTypeSpan.textContent = 'Guru';
+                loginDescription.textContent = 'Masukkan kredensial guru untuk melanjutkan';
+                usernameField.style.display = 'block';
+                nisnField.style.display = 'none';
+                passwordField.style.display = 'block';
+                loginButton.innerHTML = '🔐 Login sebagai Guru';
+                loginButton.className = 'w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl text-lg';
+                
+                // Reset form
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                document.getElementById('username').required = true;
+                document.getElementById('password').required = true;
+                document.getElementById('nisn').required = false;
+            } else {
+                loginIcon.textContent = '👨‍🎓';
+                userTypeSpan.textContent = 'Siswa';
+                loginDescription.textContent = 'Masukkan NISN Anda untuk melihat riwayat hafalan';
+                usernameField.style.display = 'none';
+                nisnField.style.display = 'block';
+                passwordField.style.display = 'none';
+                loginButton.innerHTML = '🔐 Login sebagai Siswa';
+                loginButton.className = 'w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 shadow-xl text-lg';
+                
+                // Reset form
+                document.getElementById('nisn').value = '';
+                document.getElementById('username').required = false;
+                document.getElementById('password').required = false;
+                document.getElementById('nisn').required = true;
+            }
+            
+            document.getElementById('mainMenu').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+        }
+
+        // Fungsi untuk kembali ke menu utama
+        function goToMainMenu() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('classSelection').classList.add('hidden');
+            document.getElementById('studentSelection').classList.add('hidden');
+            document.getElementById('recordingPage').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.add('hidden');
+            document.getElementById('mainMenu').classList.remove('hidden');
+            
+            // Reset form login
+            document.getElementById('loginForm').reset();
+            currentUserType = '';
+            currentUserData = null;
+        }
+
+        // Fungsi logout
+        function logout() {
+            currentUserType = '';
+            currentUserData = null;
+            selectedStudent = null;
+            selectedClass = '';
+            goToMainMenu();
+            showNotification('👋 Berhasil logout', 'info');
+        }
+
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ Memverifikasi...';
+            
+            setTimeout(() => {
+                if (currentUserType === 'guru') {
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+                    
+                    if (username === GURU_CREDENTIALS.username && password === GURU_CREDENTIALS.password) {
+                        currentUserData = { username: username, type: 'guru' };
+                        document.getElementById('currentUser').textContent = 'Guru';
+                        document.getElementById('loginPage').classList.add('hidden');
+                        document.getElementById('classSelection').classList.remove('hidden');
+                        showNotification('✅ Login berhasil sebagai Guru!', 'success');
+                    } else {
+                        showNotification('❌ Username atau password salah!', 'error');
+                    }
+                } else {
+                    const nisn = document.getElementById('nisn').value;
+                    const student = studentsData.find(s => 
+                        (s.NISN || s.nisn || s.NIS) === nisn
+                    );
+                    
+                    if (student) {
+                        currentUserData = student;
+                        selectedStudent = student;
+                        document.getElementById('currentStudentName').textContent = 
+                            student.Nama || student.nama || student.NAMA || 'Siswa';
+                        document.getElementById('loginPage').classList.add('hidden');
+                        document.getElementById('studentDashboard').classList.remove('hidden');
+                        loadStudentDashboard();
+                        showNotification('✅ Login berhasil sebagai Siswa!', 'success');
+                    } else {
+                        showNotification('❌ NISN tidak ditemukan!', 'error');
+                    }
+                }
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }, 1000);
+        });
+
+        // Fungsi untuk memuat dashboard siswa
+        async function loadStudentDashboard() {
+            if (!currentUserData) return;
+            
+            const nama = currentUserData.Nama || currentUserData.nama || currentUserData.NAMA || 'Tidak ada nama';
+            const nisn = currentUserData.NISN || currentUserData.nisn || currentUserData.NIS || 'Tidak ada NISN';
+            const kelas = currentUserData.Kelas || currentUserData.kelas || currentUserData.KELAS || 'Tidak ada kelas';
+            
+            // Tampilkan info siswa
+            document.getElementById('studentDashboardInfo').innerHTML = `
+                <div class="flex items-center mb-6">
+                    <div class="text-5xl mr-4">👤</div>
+                    <h3 class="text-2xl font-bold text-emerald-800">Profil Siswa</h3>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl p-4 shadow-md">
+                        <div class="text-2xl mb-2">📝</div>
+                        <span class="text-sm font-medium text-gray-600">Nama Lengkap</span>
+                        <div class="font-bold text-gray-800 text-lg">${nama}</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-md">
+                        <div class="text-2xl mb-2">🆔</div>
+                        <span class="text-sm font-medium text-gray-600">NISN</span>
+                        <div class="font-bold text-gray-800 text-lg">${nisn}</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-md">
+                        <div class="text-2xl mb-2">🏫</div>
+                        <span class="text-sm font-medium text-gray-600">Kelas</span>
+                        <div class="font-bold text-gray-800 text-lg">${kelas}</div>
+                    </div>
+                </div>
+            `;
+            
+            // Muat riwayat dan hitung statistik
+            const studentKey = nisn;
+            const serverHistory = await loadHistoryFromServer(studentKey);
+            const localHistory = JSON.parse(localStorage.getItem(`history_${studentKey}`)) || [];
+            const history = serverHistory.length > 0 ? serverHistory : localHistory;
+            
+            // Hitung statistik
+            const totalTests = history.length;
+            let totalScore = 0;
+            const completedSurahs = new Set();
+            
+            history.forEach(record => {
+                const avgScore = (record.kelancaran + record.tajwid + record.makhrojul) / 3;
+                totalScore += avgScore;
+                if (record.keterangan === 'Lanjut') {
+                    completedSurahs.add(record.surat);
+                }
+            });
+            
+            const averageScore = totalTests > 0 ? Math.round(totalScore / totalTests) : 0;
+            
+            // Update statistik
+            document.getElementById('totalTests').textContent = totalTests;
+            document.getElementById('averageScore').textContent = averageScore;
+            document.getElementById('completedSurahs').textContent = completedSurahs.size;
+            
+            // Tampilkan riwayat
+            displayStudentHistory(history);
+        }
+
+        // Fungsi untuk menampilkan riwayat siswa di dashboard
+        function displayStudentHistory(history) {
+            const historyTable = document.getElementById('studentHistoryTable');
+            
+            if (history.length === 0) {
+                historyTable.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-12 text-gray-500">
+                            <div class="text-6xl mb-4">📋</div>
+                            <div class="text-lg">Belum ada riwayat tes</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            historyTable.innerHTML = history.map((record, index) => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors duration-200" style="animation: fadeInUp 0.3s ease-out ${index * 0.1}s both;">
+                    <td class="py-4 px-4 font-semibold">${record.tanggal}</td>
+                    <td class="py-4 px-4">${record.surat}</td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-2">
+                                <span class="text-xs font-bold text-blue-600">${record.kelancaran}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center mr-2">
+                                <span class="text-xs font-bold text-purple-600">${record.tajwid}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center mr-2">
+                                <span class="text-xs font-bold text-orange-600">${record.makhrojul}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="px-4 py-2 rounded-full text-sm font-semibold ${record.keterangan === 'Lanjut' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                            ${record.keterangan === 'Lanjut' ? '✅' : '🔄'} ${record.keterangan}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Fungsi untuk menyimpan data ke Google Sheets
+        async function saveToGoogleSheets(formData) {
+            try {
+                showNotification('📤 Menyimpan data ke server...', 'info');
+                
+                console.log('Mengirim data:', formData);
+                console.log('URL Apps Script:', APPS_SCRIPT_URL);
+                
+                const payload = {
+                    action: 'saveRecord',
+                    record: formData
+                };
+                
+                console.log('Payload yang dikirim:', payload);
+                
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'text/plain',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const responseText = await response.text();
+                console.log('Response text:', responseText);
+                
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.error('Error parsing JSON:', parseError);
+                    console.log('Raw response:', responseText);
+                    throw new Error('Invalid JSON response from server');
+                }
+                
+                console.log('Parsed result:', result);
+                
+                if (result && result.success) {
+                    showNotification('✅ Data berhasil disimpan ke server!', 'success');
+                    return true;
+                } else {
+                    throw new Error(result?.message || 'Gagal menyimpan ke server');
+                }
+            } catch (error) {
+                console.error('Error saving to Google Sheets:', error);
+                showNotification(`⚠️ Gagal menyimpan ke server: ${error.message}`, 'warning');
+                showNotification('💾 Data disimpan lokal sebagai backup', 'info');
+                return false;
+            }
+        }
+
+        // Fungsi alternatif untuk menyimpan menggunakan form submission
+        async function saveToGoogleSheetsAlternative(formData) {
+            try {
+                showNotification('📤 Mencoba metode alternatif...', 'info');
+                
+                // Buat form tersembunyi untuk submit data
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = APPS_SCRIPT_URL;
+                form.target = '_blank';
+                form.style.display = 'none';
+                
+                // Tambahkan data sebagai input tersembunyi
+                const actionInput = document.createElement('input');
+                actionInput.type = 'hidden';
+                actionInput.name = 'action';
+                actionInput.value = 'saveRecord';
+                form.appendChild(actionInput);
+                
+                // Tambahkan setiap field data
+                Object.keys(formData).forEach(key => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = formData[key];
+                    form.appendChild(input);
+                });
+                
+                document.body.appendChild(form);
+                form.submit();
+                document.body.removeChild(form);
+                
+                showNotification('✅ Data dikirim ke server (cek tab baru)', 'success');
+                return true;
+            } catch (error) {
+                console.error('Error with alternative method:', error);
+                return false;
+            }
+        }
+
+        // Fungsi untuk mengambil riwayat dari Google Sheets
+        async function loadHistoryFromServer(nisn) {
+            try {
+                const response = await fetch(`${APPS_SCRIPT_URL}?action=getStudentHistory&nisn=${nisn}`, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const history = await response.json();
+                return Array.isArray(history) ? history : [];
+            } catch (error) {
+                console.error('Error loading history from server:', error);
+                return [];
+            }
+        }
+
+        // Muat data siswa dari Google Sheets
+        async function loadStudentsData() {
+            try {
+                document.getElementById('loading').classList.remove('hidden');
+                const response = await fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vTfBk677lM3giSVDRsjLKi5BNdkCLuD440SQujKWf0rZmROM96HkypQo79rbSlLBheYJuLKbau1kYEI/pub?gid=0&single=true&output=csv');
+                const csvText = await response.text();
+                
+                const lines = csvText.split('\n');
+                const headers = lines[0].split(',').map(h => h.trim());
+                
+                studentsData = [];
+                for (let i = 1; i < lines.length; i++) {
+                    if (lines[i].trim()) {
+                        const values = lines[i].split(',').map(v => v.trim());
+                        const student = {};
+                        headers.forEach((header, index) => {
+                            student[header] = values[index] || '';
+                        });
+                        studentsData.push(student);
+                    }
+                }
+                
+                displayClasses();
+                document.getElementById('loading').classList.add('hidden');
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.getElementById('loading').classList.add('hidden');
+                showNotification('❌ Gagal memuat data siswa. Silakan coba lagi.', 'error');
+            }
+        }
+
+        // Tampilkan daftar kelas dengan design menarik
+        function displayClasses() {
+            const classes = [...new Set(studentsData.map(s => s.Kelas || s.kelas || s.KELAS).filter(Boolean))];
+            const classList = document.getElementById('classList');
+            
+            classList.innerHTML = classes.map((className, index) => `
+                <div class="card-hover" style="animation-delay: ${index * 0.1}s;">
+                    <button onclick="selectClass('${className}')" 
+                            class="w-full bg-gradient-to-br from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold py-8 px-6 rounded-2xl transition-all duration-300 shadow-xl group">
+                        <div class="text-4xl mb-3 group-hover:scale-110 transition-transform duration-300">🕌</div>
+                        <div class="text-xl">Kelas ${className}</div>
+                        <div class="text-sm opacity-80 mt-2">${studentsData.filter(s => (s.Kelas || s.kelas || s.KELAS) === className).length} siswa</div>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Pilih kelas
+        function selectClass(className) {
+            selectedClass = className;
+            document.getElementById('selectedClassName').textContent = className;
+            displayStudents();
+            document.getElementById('classSelection').classList.add('hidden');
+            document.getElementById('studentSelection').classList.remove('hidden');
+        }
+
+        // Tampilkan daftar siswa dengan design menarik
+        function displayStudents() {
+            const classStudents = studentsData.filter(s => 
+                (s.Kelas || s.kelas || s.KELAS) === selectedClass
+            );
+            
+            const studentList = document.getElementById('studentList');
+            studentList.innerHTML = classStudents.map((student, index) => {
+                const nama = student.Nama || student.nama || student.NAMA || 'Tidak ada nama';
+                const nisn = student.NISN || student.nisn || student.NIS || 'Tidak ada NISN';
+                
+                return `
+                    <div class="card-hover" style="animation-delay: ${index * 0.05}s;">
+                        <button onclick="selectStudent(${JSON.stringify(student).replace(/"/g, '&quot;')})" 
+                                class="w-full bg-white hover:bg-gradient-to-r hover:from-emerald-50 hover:to-teal-50 border-2 border-gray-200 hover:border-emerald-300 rounded-2xl p-6 text-left transition-all duration-300 shadow-lg group">
+                            <div class="flex items-center">
+                                <div class="text-3xl mr-4 group-hover:scale-110 transition-transform duration-300">👤</div>
+                                <div class="flex-1">
+                                    <div class="font-bold text-gray-800 text-lg">${nama}</div>
+                                    <div class="text-emerald-600 font-semibold">NISN: ${nisn}</div>
+                                </div>
+                                <div class="text-emerald-400 group-hover:translate-x-2 transition-transform duration-300">→</div>
+                            </div>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            // Search functionality dengan animasi
+            document.getElementById('searchStudent').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const filteredStudents = classStudents.filter(student => 
+                    (student.Nama || student.nama || student.NAMA || '').toLowerCase().includes(searchTerm)
+                );
+                
+                studentList.innerHTML = filteredStudents.map((student, index) => {
+                    const nama = student.Nama || student.nama || student.NAMA || 'Tidak ada nama';
+                    const nisn = student.NISN || student.nisn || student.NIS || 'Tidak ada NISN';
+                    
+                    return `
+                        <div class="card-hover fade-in-up" style="animation-delay: ${index * 0.05}s;">
+                            <button onclick="selectStudent(${JSON.stringify(student).replace(/"/g, '&quot;')})" 
+                                    class="w-full bg-white hover:bg-gradient-to-r hover:from-emerald-50 hover:to-teal-50 border-2 border-gray-200 hover:border-emerald-300 rounded-2xl p-6 text-left transition-all duration-300 shadow-lg group">
+                                <div class="flex items-center">
+                                    <div class="text-3xl mr-4 group-hover:scale-110 transition-transform duration-300">👤</div>
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-800 text-lg">${nama}</div>
+                                        <div class="text-emerald-600 font-semibold">NISN: ${nisn}</div>
+                                    </div>
+                                    <div class="text-emerald-400 group-hover:translate-x-2 transition-transform duration-300">→</div>
+                                </div>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+
+        // Pilih siswa
+        function selectStudent(student) {
+            selectedStudent = student;
+            displayStudentInfo();
+            loadStudentHistory();
+            document.getElementById('studentSelection').classList.add('hidden');
+            document.getElementById('recordingPage').classList.remove('hidden');
+        }
+
+        // Tampilkan info siswa dengan design menarik
+        function displayStudentInfo() {
+            const nama = selectedStudent.Nama || selectedStudent.nama || selectedStudent.NAMA || 'Tidak ada nama';
+            const nisn = selectedStudent.NISN || selectedStudent.nisn || selectedStudent.NIS || 'Tidak ada NISN';
+            const kelas = selectedStudent.Kelas || selectedStudent.kelas || selectedStudent.KELAS || 'Tidak ada kelas';
+            
+            document.getElementById('studentInfo').innerHTML = `
+                <div class="flex items-center mb-6">
+                    <div class="text-5xl mr-4">👤</div>
+                    <h3 class="text-2xl font-bold text-emerald-800">Identitas Siswa</h3>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl p-4 shadow-md">
+                        <div class="text-2xl mb-2">📝</div>
+                        <span class="text-sm font-medium text-gray-600">Nama Lengkap</span>
+                        <div class="font-bold text-gray-800 text-lg">${nama}</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-md">
+                        <div class="text-2xl mb-2">🆔</div>
+                        <span class="text-sm font-medium text-gray-600">NISN</span>
+                        <div class="font-bold text-gray-800 text-lg">${nisn}</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 shadow-md">
+                        <div class="text-2xl mb-2">🏫</div>
+                        <span class="text-sm font-medium text-gray-600">Kelas</span>
+                        <div class="font-bold text-gray-800 text-lg">${kelas}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Muat riwayat siswa dari server dan lokal
+        async function loadStudentHistory() {
+            const studentKey = `${selectedStudent.NISN || selectedStudent.nisn || selectedStudent.NIS}`;
+            
+            // Tampilkan loading
+            const historyTable = document.getElementById('historyTable');
+            historyTable.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center py-12 text-gray-500">
+                        <div class="inline-block">
+                            <div class="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                            <div class="text-lg">Memuat riwayat...</div>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            
+            // Coba ambil dari server terlebih dahulu
+            const serverHistory = await loadHistoryFromServer(studentKey);
+            
+            if (serverHistory.length > 0) {
+                displayHistory(serverHistory);
+            } else {
+                // Fallback ke localStorage jika server tidak ada data
+                const localHistory = JSON.parse(localStorage.getItem(`history_${studentKey}`)) || [];
+                displayHistory(localHistory);
+            }
+        }
+
+        // Tampilkan riwayat dengan design menarik
+        function displayHistory(history) {
+            const historyTable = document.getElementById('historyTable');
+            
+            if (history.length === 0) {
+                historyTable.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-12 text-gray-500">
+                            <div class="text-6xl mb-4">📋</div>
+                            <div class="text-lg">Belum ada riwayat tes</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            historyTable.innerHTML = history.map((record, index) => `
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors duration-200" style="animation: fadeInUp 0.3s ease-out ${index * 0.1}s both;">
+                    <td class="py-4 px-4 font-semibold">${record.tanggal}</td>
+                    <td class="py-4 px-4">${record.surat}</td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-2">
+                                <span class="text-xs font-bold text-blue-600">${record.kelancaran}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center mr-2">
+                                <span class="text-xs font-bold text-purple-600">${record.tajwid}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center mr-2">
+                                <span class="text-xs font-bold text-orange-600">${record.makhrojul}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="px-4 py-2 rounded-full text-sm font-semibold ${record.keterangan === 'Lanjut' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                            ${record.keterangan === 'Lanjut' ? '✅' : '🔄'} ${record.keterangan}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Notification system dengan berbagai tipe
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            let bgColor = 'bg-green-500 text-white';
+            
+            if (type === 'error') {
+                bgColor = 'bg-red-500 text-white';
+            } else if (type === 'warning') {
+                bgColor = 'bg-yellow-500 text-white';
+            } else if (type === 'info') {
+                bgColor = 'bg-blue-500 text-white';
+            }
+            
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-xl shadow-2xl transform translate-x-full transition-transform duration-300 ${bgColor}`;
+            notification.innerHTML = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Handle form submission dengan integrasi Google Sheets
+        document.getElementById('recordForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Disable submit button untuk mencegah double submit
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ Menyimpan...';
+            
+            const formData = {
+                tanggal: document.getElementById('testDate').value,
+                nama: selectedStudent.Nama || selectedStudent.nama || selectedStudent.NAMA,
+                nisn: selectedStudent.NISN || selectedStudent.nisn || selectedStudent.NIS,
+                kelas: selectedStudent.Kelas || selectedStudent.kelas || selectedStudent.KELAS,
+                surat: document.getElementById('surat').value,
+                kelancaran: parseInt(document.getElementById('kelancaran').value),
+                tajwid: parseInt(document.getElementById('tajwid').value),
+                makhrojul: parseInt(document.getElementById('makhrojul').value),
+                keterangan: document.getElementById('keterangan').value,
+                catatan: document.getElementById('catatan').value
+            };
+
+            console.log('Form data yang akan dikirim:', formData);
+
+            // Coba simpan ke Google Sheets dengan metode utama
+            let savedToServer = await saveToGoogleSheets(formData);
+            
+            // Jika gagal, coba metode alternatif
+            if (!savedToServer) {
+                submitBtn.innerHTML = '🔄 Mencoba ulang...';
+                savedToServer = await saveToGoogleSheetsAlternative(formData);
+            }
+            
+            // Simpan ke localStorage sebagai backup
+            const studentKey = `${selectedStudent.NISN || selectedStudent.nisn || selectedStudent.NIS}`;
+            const localHistory = JSON.parse(localStorage.getItem(`history_${studentKey}`)) || [];
+            localHistory.unshift(formData);
+            localStorage.setItem(`history_${studentKey}`, JSON.stringify(localHistory));
+
+            if (!savedToServer) {
+                showNotification('💾 Data tersimpan lokal, akan disinkron otomatis', 'info');
+            }
+
+            // Reset form
+            document.getElementById('recordForm').reset();
+            document.getElementById('testDate').valueAsDate = new Date();
+
+            // Reload riwayat dari server atau lokal
+            await loadStudentHistory();
+
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        });
+
+        // Navigation functions dengan animasi
+        function goToClassSelection() {
+            document.getElementById('studentSelection').classList.add('hidden');
+            document.getElementById('recordingPage').classList.add('hidden');
+            document.getElementById('classSelection').classList.remove('hidden');
+            document.getElementById('searchStudent').value = '';
+        }
+
+        function goToStudentSelection() {
+            document.getElementById('recordingPage').classList.add('hidden');
+            document.getElementById('studentSelection').classList.remove('hidden');
+        }
+
+        // Fungsi untuk test koneksi ke server
+        async function testConnection() {
+            try {
+                showNotification('🔧 Testing koneksi ke server...', 'info');
+                
+                console.log('Testing URL:', APPS_SCRIPT_URL);
+                
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                console.log('Test response status:', response.status);
+                console.log('Test response ok:', response.ok);
+                
+                if (response.ok) {
+                    const text = await response.text();
+                    console.log('Test response text:', text);
+                    showNotification('✅ Koneksi ke server berhasil!', 'success');
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                console.error('Test connection error:', error);
+                showNotification(`❌ Koneksi gagal: ${error.message}`, 'error');
+            }
+        }
+
+        // Fungsi untuk menampilkan debug info
+        function showDebugInfo() {
+            const debugInfo = {
+                'Apps Script URL': APPS_SCRIPT_URL,
+                'Selected Student': selectedStudent,
+                'Selected Class': selectedClass,
+                'Browser': navigator.userAgent,
+                'Local Storage Keys': Object.keys(localStorage),
+                'Current Time': new Date().toISOString()
+            };
+            
+            console.log('=== DEBUG INFO ===');
+            console.table(debugInfo);
+            
+            const debugText = Object.entries(debugInfo)
+                .map(([key, value]) => `${key}: ${JSON.stringify(value, null, 2)}`)
+                .join('\n\n');
+            
+            // Tampilkan dalam modal atau alert
+            const debugWindow = window.open('', '_blank', 'width=600,height=400');
+            debugWindow.document.write(`
+                <html>
+                    <head><title>Debug Info</title></head>
+                    <body style="font-family: monospace; padding: 20px; background: #f5f5f5;">
+                        <h2>🐛 Debug Information</h2>
+                        <pre style="background: white; padding: 15px; border-radius: 8px; overflow: auto;">${debugText}</pre>
+                        <button onclick="window.close()" style="margin-top: 20px; padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">Close</button>
+                    </body>
+                </html>
+            `);
+            
+            showNotification('🐛 Debug info ditampilkan di tab baru', 'info');
+        }
+
+        // Load data saat halaman dimuat
+        loadStudentsData();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989c820993606bff',t:'MTc1OTY2Mjk5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
